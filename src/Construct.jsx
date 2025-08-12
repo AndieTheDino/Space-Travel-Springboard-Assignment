@@ -3,7 +3,7 @@ import { useOutletContext } from 'react-router-dom';
 import Ship from './Ship';
 
 const Construct = () => {
-  const {shipData, setShipData} = useOutletContext();
+  const {shipData, setShipData, INITIAL_STATE} = useOutletContext();
 
   const addShip = (Name, Capacity) => {
     setShipData(shipData => [...shipData, {Name, Capacity}])
@@ -11,15 +11,14 @@ const Construct = () => {
 
   const handleChange = (e) => {
     const {name, value} = e.target;
-    setShipData(shipData => ({
+    setShipData(shipData => ([{
       ...shipData,
       [name]: value
-    }))
+    }]))
   }
   const handleSubmit = (e) => {
     e.preventDefault();
     addShip(shipData.Name, shipData.Capacity);
-    setShipData(INITIAL_STATE);
     console.log(shipData);
   }
 

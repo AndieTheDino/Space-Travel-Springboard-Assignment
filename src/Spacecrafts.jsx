@@ -5,8 +5,8 @@ import Construct from "./Construct"
 
 const Spacecrafts = () => {
    const INITIAL_STATE = [
-    {Name: 'DickRocket',
-     Capacity: 69420
+    {Name: '',
+     Capacity: ''
     }
   ]
     const [shipData, setShipData] = useState(INITIAL_STATE);
@@ -21,7 +21,7 @@ const Spacecrafts = () => {
       <nav>
         <NavLink to='construct' className='constructTab'>Construct Spacecraft</NavLink>
       </nav>
-        <Outlet context={{shipData, setShipData}}/>
+        <Outlet context={{shipData, setShipData, INITIAL_STATE}}/>
 
         {shipData.map(({Name, Capacity}) => <Ship Name={Name} Capacity={Capacity}/>)}
     </div>
