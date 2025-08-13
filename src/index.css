@@ -56,10 +56,9 @@ h2 {
 .ship {
   display: inline-block;
   border: 2px dotted var(--primary);
-  padding: 30px;
+  padding: 50px;
   margin: 20px;
   font-size: larger;
-  padding-right: 700px;
 }
 
 .emoji {
@@ -73,8 +72,59 @@ h2 {
   display: flex;
   text-decoration: underline var(--primary);
   font-size: larger;
+  padding: 10px;
 }
 
 input {
+  color: black;
+  margin: 15px;
+}
+
+input:focus {
+  background-color:#bce2aa;
+}
+button {
+  display: block;
+  color: black;
+}
+
+button:hover {
+  background-color: #bce2aa;
+  cursor: pointer;
+}
+
+.shipInfo {
+  display: inline-block;
+  color: black;
+  margin: 40px;
+}
+
+#infoBtn {
+  display: inline-block;
+  color: black;
+  margin: 40px;
+  padding: 5px;
+  border-radius: 15%;
+}
+
+.planet {
+  display: block;
+  border: 2px dotted var(--primary);
+  padding: 30px;
+  margin: 30px;
+}
+
+.planetEmoji {
+  display: inline-block;
+  border: 2px dotted var(--primary);
+  margin: 15px;
+  padding: 5px;
+}
+
+.shipSelect {
+  color: black;
+}
+
+.shipSelect option {
   color: black;
 }

@@ -4,45 +4,53 @@ import Ship from './Ship';
 
 const Construct = () => {
   const {shipData, setShipData, INITIAL_STATE} = useOutletContext();
+  const [formData, setFormData] = useState({
+    Name: '',
+    Capacity: ''
+  });
 
   const addShip = (Name, Capacity) => {
-    setShipData(shipData => [...shipData, {Name, Capacity}])
-  }
+    setShipData(shipData => [...shipData, {Name, Capacity: Number(Capacity)}])
+  };
 
   const handleChange = (e) => {
     const {name, value} = e.target;
-    setShipData(shipData => ([{
-      ...shipData,
+    setFormData(prev => ({
+      ...prev,
       [name]: value
-    }]))
+    }))
   }
   const handleSubmit = (e) => {
     e.preventDefault();
-    addShip(shipData.Name, shipData.Capacity);
-    console.log(shipData);
+    addShip(formData.Name, formData.Capacity);
+    setFormData({Name: '', Capacity: ''})
+    
   }
-
+  console.log(shipData[0].Name);
+  console.log(shipData);
   return (
    <form onSubmit={handleSubmit}>
-      <label htmlFor="Name">Name:</label>
+      <label htmlFor="Name" id='label'>Name:</label>
       <input
         id='Name'
         type='text'
         name='Name'
         placeholder="Ship's Name"
-        value={shipData.Name}
+        value={formData.Name}
         onChange={handleChange}
+        required
       />
-      <label htmlFor="Capacity">Capacity:</label>
+      <label htmlFor="Capacity" id='label'>Capacity:</label>
       <input 
         id='Capacity'
-        type='text'
+        type='number'
         name='Capacity'
         placeholder="Ship's Total Capacity"
-        value={shipData.Capacity}
+        value={formData.Capacity}
         onChange={handleChange}
+        required
       />
-      <button>Create Ship</button>
+      <button id='createShip'>Create Ship</button>
    </form>
   )
 }

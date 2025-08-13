@@ -7,7 +7,6 @@ const Ship = ({Name, Capacity}) => {
         <div className='emoji'>🚀</div>
         Name: {Name} <br />
         Capacity: {Capacity}<br />
-        button
     </div>
   )
 }
