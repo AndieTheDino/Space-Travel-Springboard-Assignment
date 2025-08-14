@@ -2,17 +2,10 @@ import { NavLink, Outlet } from "react-router-dom"
 import react, {useState} from 'react'
 import Ship from "./Ship"
 import Construct from "./Construct"
-import Context from "./Context"
+import { useShips } from "./ShipContext"
 
 const Spacecrafts = () => {
-  
-   const INITIAL_STATE = [
-    {Name: 'Frontier',
-     Capacity: '6900'
-    }
-  ]
-    const [shipData, setShipData] = useState(INITIAL_STATE);
-
+  const { shipData } = useShips();
   return (
     <Context.Provider value={shipData}>
     <div>

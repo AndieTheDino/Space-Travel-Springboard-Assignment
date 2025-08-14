@@ -1,7 +1,9 @@
 import React, {useState} from 'react'
 import ShipIcon from './ShipIcon'
+import { useShips } from './ShipContext'
 
 const Planets = () => {
+  const {shipData} = useShips();
   const [selectedValue, setSelectedValue] = useState('')
   const [showChild, setShowChild] = useState(false);
 
