@@ -26,8 +26,10 @@ const App = () => {
     {Name: 'Frontier', Capacity: 69420}
   ])
 
+  const [currentIndex, setCurrentIndex] = useState(0);
+
   return (
-    <ShipContext.Provider value={{shipData, setShipData}}>
+    <ShipContext.Provider value={{shipData, setShipData, currentIndex, setCurrentIndex}}>
       <RouterProvider router={router}/>
     </ShipContext.Provider>
   )

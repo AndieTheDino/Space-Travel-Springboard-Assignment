@@ -1,5 +1,6 @@
 import React from 'react'
 import './ship.css'
+import Planets from './Planets'
 
 const Ship = ({Name, Capacity}) => {
   return (
@@ -12,3 +13,4 @@ const Ship = ({Name, Capacity}) => {
 }
 
 export default Ship
+

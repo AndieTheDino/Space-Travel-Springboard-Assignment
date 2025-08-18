@@ -1,8 +1,10 @@
 import {React, useState} from 'react'
 import { useOutletContext } from 'react-router-dom';
 import Ship from './Ship';
+import { useShips } from './ShipContext';
 
 const Construct = () => {
+  const {currentIndex, setCurrentIndex} = useShips();
   const {shipData, setShipData, INITIAL_STATE} = useOutletContext();
   const [formData, setFormData] = useState({
     Name: '',
@@ -20,13 +22,22 @@ const Construct = () => {
       [name]: value
     }))
   }
+
+  const handleIncrement = () => {
+    setCurrentIndex(currentIndex => currentIndex+1);
+  }
+
   const handleSubmit = (e) => {
     e.preventDefault();
     addShip(formData.Name, formData.Capacity);
     setFormData({Name: '', Capacity: ''})
+    handleIncrement();
     
   }
-  console.log(shipData[0].Name);
+
+
+  console.log(currentIndex);
+  console.log(shipData[currentIndex].Name);
   console.log(shipData);
   return (
    <form onSubmit={handleSubmit}>
