@@ -8,36 +8,35 @@ import Construct from './Construct'
 import Planets from './Planets'
 
 
+
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <Route path='/' element={<RootLayout/>}>
+    <Route index element={<Home/>}/>
+    <Route path='planets' element={<Planets/>}/>
+    <Route path='spacecrafts' element={<Spacecrafts/>}>
+          <Route path='construct' element={<Construct />}/>
+          </Route>
+    </Route>
+    
+  ) )
+
 const App = () => {
   const [shipData, setShipData] = useState([
     {Name: 'Frontier', Capacity: 69420}
   ])
 
-  
-
   return (
-    
-    const router = createBrowserRouter(
-    createRoutesFromElements(
-     <ShipContext.Provider value={{shipData, setShipData}}>
-       <Route path='/' element={<RootLayout/>}>
-       <Route index element={<Home/>}/>
-       <Route path='planets' element={<Planets/>}/>
-       <Route path='spacecrafts' element={<Spacecrafts/>}>
-          <Route path='construct' element={<Construct />}/>
-          </Route>
-        </Route>
+    <ShipContext.Provider value={{shipData, setShipData}}>
+      <RouterProvider router={router}/>
     </ShipContext.Provider>
   )
-  )
-      <RouterProvider router={router}/>
-    
-  )
+
 }
 
 
-
-
+  
+    
 
 
 
